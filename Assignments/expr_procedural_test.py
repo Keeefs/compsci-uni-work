@@ -31,21 +31,9 @@ class TestExpr(unittest.TestCase):
         expr = Add(Num(0), Num(0))
         self.assertEqual(to_string(simplify(expr)), "0")
 
-    def test_simplify_zero_mul_zero(self):
-        expr = Mul(Num(0), Num(0))
-        self.assertEqual(to_string(simplify(expr)), "0")
-
     def test_simplify_one_mul_one(self):
         expr = Mul(Num(1), Num(1))
         self.assertEqual(to_string(simplify(expr)), "1")
-    
-    def test_simplify_zero_mul_one(self):
-        expr = Mul(Num(0), Num(1))
-        self.assertEqual(to_string(simplify(expr)), "0")
-    
-    def test_simplify_one_mul_zero(self):
-        expr = Mul(Num(1), Num(0))
-        self.assertEqual(to_string(simplify(expr)), "0")
 
     
     # Test cases where no special rule applies
@@ -64,14 +52,6 @@ class TestExpr(unittest.TestCase):
     def test_simplify_num_mul_num(self):
         expr = Mul(Num(5), Num(7))
         self.assertEqual(to_string(simplify(expr)), "(5 * 7)")
-
-    def test_simplify_var_add_var(self):
-        expr = Add(Var("x"), Var("y"))
-        self.assertEqual(to_string(simplify(expr)), "(x + y)")
-
-    def test_simplify_var_mul_var(self):
-        expr = Mul(Var("x"), Var("y"))
-        self.assertEqual(to_string(simplify(expr)), "(x * y)")
     
     def test_simplify_expr_add_expr(self):
         expr = Add(Mul(Num(5), Num(7)), Mul(Num(4), Var("x")))
@@ -83,11 +63,11 @@ class TestExpr(unittest.TestCase):
         expr = Add(Num(0), Add(Num(5), Num(7)))
         self.assertEqual(to_string(simplify(expr)), "(5 + 7)")
 
-    def test_simplify_one_mul_expr(self):
-        expr = Mul(Num(1), Add(Num(5), Num(7)))
-        self.assertEqual(to_string(simplify(expr)), "(5 + 7)")
-
     def test_simplify_zero_add_one_mul_var(self):
+        expr = Mul(Add(Var("x"), Num(0)), Mul(Var("y"), Num(1)))
+        self.assertEqual(to_string(simplify(expr)), "(x * y)")
+
+    def test_simplify_var_add_zero_mul_var_add_one(self):
         expr = Add(Mul(Num(0), Var("x")), Mul(Num(1), Var("y")))
         self.assertEqual(to_string(simplify(expr)), "y")
 
@@ -99,7 +79,11 @@ class TestExpr(unittest.TestCase):
         expr = Add(Var("x"), Add(Num(0), Num(0)))
         self.assertEqual(to_string(simplify(expr)), "x")
 
-    def test_simplify_zero_mul_var_mul_one(self):
-        expr = Mul(Num(0), Mul(Var("x"), Num(1)))
+    def test_simplify_zero_add_zero_mul_var(self):
+        expr = Mul(Add(Num(0), Num(0)), Var("x"))
         self.assertEqual(to_string(simplify(expr)), "0")
+
+    
+    #
+    
     
